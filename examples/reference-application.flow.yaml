@@ -1,0 +1,137 @@
+version: 1
+product:
+  name: Reference Application
+  summary: A generic multi-system application used to demonstrate how approved business flows can be locked before autonomous auditing begins.
+  primary_user: End User
+actors:
+  - End User
+  - Operator
+  - External System
+runtime:
+  systems:
+    - id: web_portal
+      kind: ui
+      entry_point: http://localhost:3000
+      purpose: Human-facing interface for primary workflows.
+    - id: service_api
+      kind: api
+      entry_point: http://localhost:4000
+      purpose: Primary business service used by the application.
+    - id: state_store
+      kind: database
+      entry_point: postgres://localhost:5432/reference_app
+      purpose: Persistent state store for workflow records.
+    - id: outbound_gateway
+      kind: third_party
+      entry_point: mock://external-gateway
+      purpose: Representative external dependency used during approval and audit flows.
+  seed_strategy: Reset the environment and load deterministic fixtures before each audit run.
+  reset_strategy: Remove generated test data after each flow execution.
+  notes:
+    - Entry points are illustrative and can represent any runtime target.
+plugins:
+  - name: browser-driver
+    role: ui_driver
+    target: web_portal
+    config_hint: Can be implemented with any browser automation framework.
+  - name: api-probe
+    role: api_probe
+    target: service_api
+    config_hint: Can validate contracts, response codes, and payloads.
+  - name: state-probe
+    role: state_probe
+    target: state_store
+    config_hint: Can inspect persisted state after each mission.
+definition_of_done:
+  - Every approved business flow has at least one acceptance rule, one negative case, and one edge case.
+  - High-priority flows declare all required touchpoints.
+  - Audit output is understandable by a non-technical user.
+flows:
+  - id: user-onboarding
+    title: End user completes onboarding
+    goal: Allow a new end user to complete the initial setup flow and reach a ready state without broken UI or inconsistent state.
+    priority: high
+    touchpoints:
+      - web_portal
+      - service_api
+      - state_store
+    preconditions:
+      - The environment is seeded with baseline configuration.
+    steps:
+      - actor: End User
+        system: web_portal
+        action: Submit the onboarding form with valid required data.
+        expected: The setup flow completes and the ready state is displayed.
+    acceptance:
+      - The ready state is visible in the primary interface.
+      - A persistent entity is created in the state store.
+    negative_cases:
+      - title: Duplicate identity
+        trigger: The same unique identifier is submitted twice.
+        expected: The system blocks the second submission and explains the conflict.
+    edge_cases:
+      - title: Long display value
+        trigger: A maximum-length display value is submitted.
+        expected: The layout remains stable and the value is stored correctly.
+    observability:
+      - Confirm the API response contains the created entity id.
+      - Confirm the persisted entity is linked to the initiating actor.
+  - id: primary-workflow
+    title: End user completes the primary workflow
+    goal: Allow an end user to finish the main business action and receive a confirmation that matches actual persisted state.
+    priority: high
+    touchpoints:
+      - web_portal
+      - service_api
+      - state_store
+      - outbound_gateway
+    preconditions:
+      - The end user is authenticated.
+      - The baseline records required for the workflow exist.
+    steps:
+      - actor: End User
+        system: web_portal
+        action: Submit the main workflow with valid data and confirm the action.
+        expected: A success confirmation appears and the workflow state is persisted.
+    acceptance:
+      - The confirmation view shows the workflow reference id.
+      - The persisted state matches the confirmed result.
+      - The outbound dependency is invoked exactly once.
+    negative_cases:
+      - title: Downstream rejection
+        trigger: The external dependency rejects the request.
+        expected: The workflow is not finalized and the user sees a recovery path.
+    edge_cases:
+      - title: Mid-flight state change
+        trigger: A required baseline record changes between draft and submit.
+        expected: The workflow stops safely and explains the conflict.
+    observability:
+      - Compare the UI confirmation with the API payload.
+      - Verify related state changes are committed atomically.
+  - id: status-tracking
+    title: End user tracks workflow status
+    goal: Allow an end user to monitor a submitted workflow until the terminal status is reached.
+    priority: medium
+    touchpoints:
+      - web_portal
+      - service_api
+    preconditions:
+      - A workflow has already been submitted.
+      - Status updates can be simulated in the audit environment.
+    steps:
+      - actor: End User
+        system: web_portal
+        action: Open the status page for a submitted workflow.
+        expected: The current status is shown and updates are reflected over time.
+    acceptance:
+      - The status page shows the correct ordered lifecycle states.
+    negative_cases:
+      - title: Unauthorized access
+        trigger: A user opens a status page for a workflow they do not own.
+        expected: Access is denied without leaking state details.
+    edge_cases:
+      - title: Delayed update
+        trigger: A status update arrives later than expected.
+        expected: The interface remains stable and the last known state is preserved.
+    observability:
+      - Verify the status polling or subscription behavior matches the expected cadence.

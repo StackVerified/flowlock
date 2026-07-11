@@ -1,0 +1,4 @@
+interface:
+  display_name: "FlowLock"
+  short_description: "Bootstrap and run the FlowLock CLI"
+  default_prompt: "Use $flowlock to locate or clone the FlowLock repo, prepare the CLI, and run the requested FlowLock workflow from my prompt."

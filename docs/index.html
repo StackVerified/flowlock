@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlowLock | Static Product Site</title>
+    <style>
+      :root {
+        --ink: #1d1f1a;
+        --muted: #615c52;
+        --line: rgba(39, 33, 20, 0.12);
+        --teal: #1f7c74;
+        --teal-dark: #165c56;
+        --navy: #18354c;
+        --gold: #dfa844;
+        --coral: #ce6b4a;
+        --paper: rgba(255, 250, 241, 0.86);
+        --shadow: 0 24px 80px rgba(31, 25, 15, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Aptos", "Segoe UI Variable", "Trebuchet MS", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(223, 168, 68, 0.22), transparent 24%),
+          radial-gradient(circle at top right, rgba(31, 124, 116, 0.18), transparent 24%),
+          linear-gradient(180deg, #f8f1e6 0%, #f1eadc 40%, #ebe1d2 100%);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        letter-spacing: -0.03em;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      code,
+      pre {
+        font-family: "Cascadia Code", Consolas, monospace;
+      }
+
+      .page {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 30px 20px 84px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .brand,
+      .nav a,
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.58);
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .brand-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--teal), var(--gold));
+        box-shadow: 0 0 0 6px rgba(31, 124, 116, 0.08);
+      }
+
+      .nav {
+        display: inline-flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .hero,
+      .panel,
+      .banner {
+        border: 1px solid rgba(31, 27, 21, 0.08);
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        border-radius: 38px;
+        padding: 42px;
+        background:
+          linear-gradient(120deg, rgba(255, 250, 241, 0.95), rgba(255, 246, 230, 0.8)),
+          linear-gradient(135deg, rgba(31, 124, 116, 0.08), rgba(223, 168, 68, 0.08));
+      }
+
+      .hero-grid,
+      .card-grid,
+      .proof-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        margin-bottom: 16px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(24, 53, 76, 0.08);
+        color: var(--navy);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 6vw, 5.3rem);
+        line-height: 0.94;
+        max-width: 10ch;
+      }
+
+      .hero p {
+        margin-top: 18px;
+        max-width: 58ch;
+      }
+
+      .hero-actions,
+      .hero-tags,
+      .banner-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .hero-actions {
+        margin-top: 24px;
+      }
+
+      .cta,
+      .ghost {
+        padding: 14px 18px;
+        border-radius: 18px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .cta {
+        color: #fffdf7;
+        background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      }
+
+      .ghost {
+        color: var(--navy);
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .hero-tags {
+        margin-top: 18px;
+      }
+
+      .panel {
+        border-radius: 28px;
+        background: var(--paper);
+        backdrop-filter: blur(10px);
+      }
+
+      .summary,
+      .card,
+      .install,
+      .proof,
+      .banner {
+        padding: 24px;
+      }
+
+      .summary strong {
+        display: block;
+        color: var(--navy);
+        font-size: 2.9rem;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .summary span {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.8rem;
+      }
+
+      section {
+        margin-top: 30px;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 20px;
+        margin-bottom: 18px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.9rem, 3vw, 2.9rem);
+      }
+
+      .section-head p {
+        max-width: 54ch;
+      }
+
+      .card-grid,
+      .proof-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .card h3,
+      .proof h3 {
+        font-size: 1.32rem;
+        margin-bottom: 10px;
+      }
+
+      .icon {
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        margin-bottom: 16px;
+        font-size: 1.3rem;
+        font-weight: 700;
+      }
+
+      .teal {
+        background: rgba(31, 124, 116, 0.12);
+        color: var(--teal);
+      }
+
+      .gold {
+        background: rgba(223, 168, 68, 0.16);
+        color: #986300;
+      }
+
+      .navy {
+        background: rgba(24, 53, 76, 0.1);
+        color: var(--navy);
+      }
+
+      .install-grid {
+        display: grid;
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 18px;
+      }
+
+      .install-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .install-row {
+        padding: 14px 16px;
+        border-radius: 18px;
+        border: 1px solid rgba(24, 53, 76, 0.08);
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .install-row strong {
+        display: block;
+        color: var(--navy);
+        margin-bottom: 4px;
+      }
+
+      .terminal {
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid rgba(0, 0, 0, 0.18);
+        background: #171912;
+      }
+
+      .terminal-bar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 12px 16px;
+        background: #23281d;
+      }
+
+      .terminal-bar span {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .red {
+        background: #dd6b5d;
+      }
+
+      .yellow {
+        background: #ddb04f;
+      }
+
+      .green {
+        background: #69b17e;
+      }
+
+      pre {
+        margin: 0;
+        padding: 22px;
+        overflow: auto;
+        color: #edf1df;
+        font-size: 0.92rem;
+        line-height: 1.68;
+      }
+
+      .banner {
+        border-radius: 34px;
+        color: #f8f3e8;
+        background: linear-gradient(135deg, rgba(24, 53, 76, 0.98), rgba(31, 124, 116, 0.98));
+      }
+
+      .banner h2 {
+        font-size: clamp(1.9rem, 3vw, 3rem);
+        margin-bottom: 8px;
+      }
+
+      .banner p {
+        color: rgba(248, 243, 232, 0.84);
+        max-width: 60ch;
+      }
+
+      .banner-tags {
+        margin-top: 18px;
+      }
+
+      .banner-tags span {
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      @media (max-width: 1080px) {
+        .hero-grid,
+        .install-grid,
+        .card-grid,
+        .proof-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          padding: 18px 14px 56px;
+        }
+
+        .hero,
+        .panel,
+        .banner {
+          border-radius: 24px;
+        }
+
+        .hero {
+          padding: 24px;
+        }
+
+        .topbar,
+        .section-head {
+          flex-direction: column;
+          align-items: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <strong>FlowLock</strong>
+          <span>Static product site</span>
+        </div>
+        <nav class="nav">
+          <a href="client-cli-presentation.html">Docs</a>
+          <a href="client-cli-presentation.html#install">Install</a>
+          <a href="cli-workflow-demo.html">Workflow Demo</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Landing page</span>
+            <h1>Lock the business flows before the agent says it is done.</h1>
+            <p>
+              FlowLock helps teams turn vague build prompts into approved business-flow contracts, map those flows
+              to real runtime systems, and prepare a repeatable CLI path for audit and handoff.
+            </p>
+            <div class="hero-actions">
+              <a class="cta" href="client-cli-presentation.html">Open product docs</a>
+              <a class="ghost" href="client-cli-presentation.html#install">See install guide</a>
+              <a class="ghost" href="cli-workflow-demo.html">See CLI workflow demo</a>
+            </div>
+            <div class="hero-tags">
+              <span class="tag">Open source</span>
+              <span class="tag">CLI first</span>
+              <span class="tag">Stack agnostic</span>
+            </div>
+          </div>
+
+          <article class="panel summary">
+            <strong>1 shared truth</strong>
+            <span>approved flow contract</span>
+            <p>
+              The product is no longer accepted based on a vague demo. It is accepted against approved flows,
+              edge cases, and observed system behavior.
+            </p>
+            <p style="margin-top: 12px;">Current release: smoke-mode CLI verification with contract creation, system checks, audit artifacts, and runbooks.</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <h2>Start here</h2>
+          </div>
+          <p>
+            This static site is organized as a small client-facing journey: product story first, docs second, and an operational workflow demo third.
+          </p>
+        </div>
+
+        <div class="card-grid">
+          <article class="panel card">
+            <div class="icon teal">01</div>
+            <h3>Product docs</h3>
+            <p>Understand the problem, the FlowLock model, the CLI shape, and how clients integrate it.</p>
+            <p style="margin-top: 14px;"><a href="client-cli-presentation.html">Open docs</a></p>
+          </article>
+          <article class="panel card">
+            <div class="icon gold">02</div>
+            <h3>Install path</h3>
+            <p>See how clients actually get the CLI today from source, how public npm delivery works later, and what the current smoke-mode release can verify.</p>
+            <p style="margin-top: 14px;"><a href="client-cli-presentation.html#install">Open install guide</a></p>
+          </article>
+          <article class="panel card">
+            <div class="icon navy">03</div>
+            <h3>Workflow demo</h3>
+            <p>Walk through a mocked run from contract creation to audit evidence and final client delivery.</p>
+            <p style="margin-top: 14px;"><a href="cli-workflow-demo.html">Open workflow demo</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <h2>How clients get the CLI</h2>
+          </div>
+          <p>
+            The install story must be explicit. Right now the repo supports source installation. Public npm distribution comes next when the package is published.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <article class="panel install">
+            <h3>Distribution model</h3>
+            <div class="install-list">
+              <div class="install-row">
+                <strong>Today: source install</strong>
+                <p>Clone the repository, build it, and link the CLI from the workspace package.</p>
+              </div>
+              <div class="install-row">
+                <strong>Later: npm package</strong>
+                <p>Publish a global install path with <code>npm install -g flowlock</code> and <code>npx flowlock@latest</code>.</p>
+              </div>
+              <div class="install-row">
+                <strong>Optional: release download</strong>
+                <p>Ship versioned GitHub releases or private registry artifacts for controlled client delivery.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="terminal">
+            <div class="terminal-bar">
+              <span class="red"></span>
+              <span class="yellow"></span>
+              <span class="green"></span>
+            </div>
+            <pre># current source install
+git clone https://github.com/your-org/flowlock.git
+cd flowlock
+npm install
+npm run build
+cd packages/cli
+npm link
+flowlock --help
+
+# future public install once published
+npm install -g flowlock
+flowlock --help</pre>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <h2>What the client gets back</h2>
+          </div>
+          <p>
+            The output is not just a generated app. It is evidence tied to approved business intent.
+          </p>
+        </div>
+
+        <div class="proof-grid">
+          <article class="panel proof">
+            <h3>Approved business flows</h3>
+            <p>The source of truth for what the product must do, including negative and edge behavior.</p>
+          </article>
+          <article class="panel proof">
+            <h3>Audit evidence</h3>
+            <p>Coverage reports, screenshots, system probes, and replayable failure bundles.</p>
+          </article>
+          <article class="panel proof">
+            <h3>Repeatable runbook</h3>
+            <p>A CLI-driven handoff path the team or client can run again after every product change.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="banner">
+        <h2>FlowLock static site structure</h2>
+        <p>
+          Use this landing page as the front door. From here, move into product docs for the concept, install docs for the CLI delivery path, and the workflow demo for execution storytelling.
+        </p>
+        <div class="banner-tags">
+          <span><a href="client-cli-presentation.html" style="color: inherit; text-decoration: none;">Docs</a></span>
+          <span><a href="client-cli-presentation.html#install" style="color: inherit; text-decoration: none;">Install</a></span>
+          <span><a href="cli-workflow-demo.html" style="color: inherit; text-decoration: none;">Workflow Demo</a></span>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

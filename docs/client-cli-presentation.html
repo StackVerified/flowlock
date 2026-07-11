@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FlowLock | CLI Product Overview</title>
+    <style>
+      :root {
+        --bg: #f4ecde;
+        --paper: rgba(255, 250, 241, 0.84);
+        --paper-strong: #fff9ef;
+        --ink: #1d1f1a;
+        --muted: #605c51;
+        --line: rgba(40, 33, 20, 0.12);
+        --teal: #1f7c74;
+        --teal-dark: #145c56;
+        --gold: #e1aa46;
+        --navy: #18354c;
+        --coral: #cf694c;
+        --shadow: 0 24px 80px rgba(31, 25, 15, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Aptos", "Segoe UI Variable", "Trebuchet MS", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(225, 170, 70, 0.22), transparent 24%),
+          radial-gradient(circle at top right, rgba(31, 124, 116, 0.18), transparent 24%),
+          linear-gradient(180deg, #f9f3e7 0%, #f2ebdd 42%, #eee5d6 100%);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        letter-spacing: -0.03em;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      code {
+        font-family: "Cascadia Code", Consolas, monospace;
+      }
+
+      .page {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 30px 20px 84px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 249, 239, 0.72);
+        backdrop-filter: blur(10px);
+      }
+
+      .brand-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--teal), var(--gold));
+        box-shadow: 0 0 0 6px rgba(31, 124, 116, 0.08);
+      }
+
+      .brand span {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .nav {
+        display: inline-flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .nav a,
+      .chip,
+      .status {
+        text-decoration: none;
+        color: var(--ink);
+        font-size: 0.82rem;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.56);
+      }
+
+      .hero,
+      .panel,
+      .banner {
+        border: 1px solid rgba(33, 29, 21, 0.08);
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 38px;
+        padding: 42px;
+        background:
+          linear-gradient(120deg, rgba(255, 250, 241, 0.94), rgba(255, 246, 231, 0.78)),
+          linear-gradient(135deg, rgba(31, 124, 116, 0.08), rgba(225, 170, 70, 0.08));
+      }
+
+      .hero::before,
+      .hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(4px);
+      }
+
+      .hero::before {
+        width: 250px;
+        height: 250px;
+        right: -70px;
+        top: -70px;
+        background: radial-gradient(circle, rgba(225, 170, 70, 0.22), transparent 68%);
+      }
+
+      .hero::after {
+        width: 220px;
+        height: 220px;
+        left: -60px;
+        bottom: -70px;
+        background: radial-gradient(circle, rgba(31, 124, 116, 0.16), transparent 68%);
+      }
+
+      .hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+        gap: 28px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 8px 14px;
+        margin-bottom: 16px;
+        border-radius: 999px;
+        background: rgba(24, 53, 76, 0.08);
+        color: var(--navy);
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 6vw, 5.3rem);
+        line-height: 0.94;
+        max-width: 10ch;
+      }
+
+      .hero p {
+        margin-top: 18px;
+        max-width: 58ch;
+        font-size: 1.02rem;
+      }
+
+      .hero-actions,
+      .hero-chips,
+      .banner-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .hero-actions {
+        margin-top: 24px;
+      }
+
+      .cta,
+      .ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 18px;
+        border-radius: 18px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .cta {
+        color: #fffdf6;
+        background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      }
+
+      .ghost {
+        color: var(--navy);
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .hero-chips {
+        margin-top: 18px;
+      }
+
+      .hero-side {
+        display: grid;
+        gap: 14px;
+      }
+
+      .panel {
+        border-radius: 28px;
+        background: var(--paper);
+        backdrop-filter: blur(10px);
+      }
+
+      .scorecard,
+      .stack-card,
+      .mini-card,
+      .problem-card,
+      .persona-card,
+      .shape-card,
+      .cli-side,
+      .command-band,
+      .integrate-card {
+        padding: 24px;
+      }
+
+      .scorecard-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .scorecard small {
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .scorecard big {
+        display: block;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 3rem;
+        line-height: 1;
+        color: var(--navy);
+      }
+
+      .hero-rings,
+      .metrics,
+      .problem-grid,
+      .persona-grid,
+      .shape-grid,
+      .value-grid,
+      .cli-grid,
+      .command-grid,
+      .deliver-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .hero-rings {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .mini-card {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .mini-card strong {
+        display: block;
+        color: var(--navy);
+        font-size: 1.34rem;
+      }
+
+      .mini-card span {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: 28px;
+      }
+
+      .stack-card {
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .stack-card strong {
+        display: block;
+        color: var(--navy);
+        font-size: 2rem;
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .stack-card span {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 0.8rem;
+      }
+
+      section {
+        margin-top: 30px;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 22px;
+        margin-bottom: 18px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.9rem, 3vw, 2.9rem);
+      }
+
+      .section-head p {
+        max-width: 54ch;
+      }
+
+      .problem-grid,
+      .persona-grid,
+      .deliver-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .problem-card .icon,
+      .deliver-card .icon {
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        border-radius: 18px;
+        margin-bottom: 16px;
+        font-size: 1.35rem;
+        font-weight: 700;
+      }
+
+      .problem-card .icon {
+        background: rgba(207, 105, 76, 0.12);
+        color: var(--coral);
+      }
+
+      .problem-card.good .icon {
+        background: rgba(31, 124, 116, 0.12);
+        color: var(--teal);
+      }
+
+      .problem-card h3,
+      .persona-card h3,
+      .deliver-card h3 {
+        font-size: 1.32rem;
+        margin-bottom: 10px;
+      }
+
+      .persona-card {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .persona-card::after {
+        content: "";
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        right: -36px;
+        top: -36px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(225, 170, 70, 0.14), transparent 72%);
+      }
+
+      .flow-stage {
+        padding: 28px;
+      }
+
+      .timeline {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        top: 32px;
+        left: 8%;
+        right: 8%;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(31, 124, 116, 0.42), rgba(225, 170, 70, 0.42));
+      }
+
+      .stage {
+        position: relative;
+        z-index: 1;
+        padding: 16px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(24, 53, 76, 0.08);
+      }
+
+      .stage-dot {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        margin-bottom: 14px;
+        color: #fffef8;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--gold), var(--teal));
+      }
+
+      .stage h3 {
+        font-size: 1.03rem;
+        margin-bottom: 8px;
+      }
+
+      .flow-note {
+        margin-top: 18px;
+        padding: 18px 20px;
+        border-radius: 22px;
+        color: #f7f4eb;
+        background: linear-gradient(135deg, rgba(24, 53, 76, 0.96), rgba(20, 92, 86, 0.96));
+      }
+
+      .flow-note strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .flow-note p {
+        color: rgba(247, 244, 235, 0.86);
+      }
+
+      .value-grid {
+        grid-template-columns: 1.18fr 0.82fr;
+      }
+
+      .schema-list,
+      .integrate-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .schema-row,
+      .integrate-row {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 14px;
+        align-items: start;
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.68);
+        border: 1px solid rgba(24, 53, 76, 0.08);
+      }
+
+      .schema-row strong,
+      .integrate-row strong {
+        color: var(--navy);
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .chip-row span {
+        padding: 10px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(24, 53, 76, 0.08);
+        background: rgba(255, 255, 255, 0.74);
+        color: var(--navy);
+        font-size: 0.9rem;
+      }
+
+      .cli-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+
+      .cli-side h3 {
+        font-size: 1.4rem;
+      }
+
+      .cli-steps {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .cli-step {
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(24, 53, 76, 0.08);
+      }
+
+      .cli-step strong {
+        display: block;
+        color: var(--navy);
+        margin-bottom: 4px;
+      }
+
+      .terminal {
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid rgba(0, 0, 0, 0.18);
+        background: #161912;
+        box-shadow: 0 18px 40px rgba(15, 18, 14, 0.2);
+      }
+
+      .terminal-bar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 12px 16px;
+        background: #22281c;
+      }
+
+      .term-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      .red {
+        background: #df6b5c;
+      }
+
+      .yellow {
+        background: #dfb14e;
+      }
+
+      .green {
+        background: #67b17d;
+      }
+
+      pre {
+        margin: 0;
+        padding: 22px;
+        overflow: auto;
+        color: #edf1df;
+        font-size: 0.94rem;
+        line-height: 1.7;
+        font-family: "Cascadia Code", Consolas, monospace;
+      }
+
+      .command-band {
+        padding: 28px;
+      }
+
+      .command-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .command-card {
+        padding: 22px;
+        border-radius: 24px;
+        border: 1px solid rgba(24, 53, 76, 0.08);
+        background: rgba(255, 255, 255, 0.74);
+      }
+
+      .command-card code {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        background: rgba(24, 53, 76, 0.08);
+        color: var(--navy);
+        font-size: 0.85rem;
+      }
+
+      .command-card strong {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--navy);
+      }
+
+      .command-card ul {
+        margin: 10px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+      }
+
+      .command-card li + li {
+        margin-top: 8px;
+      }
+
+      .workflow-link {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        margin-top: 18px;
+        padding: 18px 20px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(24, 53, 76, 0.08);
+      }
+
+      .workflow-link a {
+        flex-shrink: 0;
+        padding: 12px 16px;
+        border-radius: 16px;
+        text-decoration: none;
+        color: #fffdf7;
+        background: linear-gradient(135deg, var(--navy), var(--teal));
+      }
+
+      .banner {
+        margin-top: 30px;
+        padding: 30px;
+        border-radius: 34px;
+        color: #f8f3e8;
+        background: linear-gradient(135deg, rgba(31, 124, 116, 0.98), rgba(24, 53, 76, 0.98));
+      }
+
+      .banner h2 {
+        font-size: clamp(1.9rem, 3vw, 3rem);
+        margin-bottom: 8px;
+      }
+
+      .banner p {
+        color: rgba(248, 243, 232, 0.84);
+        max-width: 62ch;
+      }
+
+      .banner-tags {
+        margin-top: 18px;
+      }
+
+      .banner-tags span {
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .pulse {
+        animation: pulse 4s ease-in-out infinite;
+      }
+
+      .float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(225, 170, 70, 0.16);
+        }
+        50% {
+          box-shadow: 0 0 0 14px rgba(225, 170, 70, 0);
+        }
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+
+      @media (max-width: 1080px) {
+        .hero-grid,
+        .metrics,
+        .problem-grid,
+        .persona-grid,
+        .shape-grid,
+        .value-grid,
+        .cli-grid,
+        .command-grid,
+        .deliver-grid,
+        .timeline {
+          grid-template-columns: 1fr;
+        }
+
+        .timeline::before {
+          display: none;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          padding: 18px 14px 56px;
+        }
+
+        .hero,
+        .panel,
+        .banner {
+          border-radius: 24px;
+        }
+
+        .hero {
+          padding: 24px;
+        }
+
+        .topbar,
+        .section-head,
+        .workflow-link {
+          flex-direction: column;
+          align-items: start;
+        }
+
+        .schema-row,
+        .integrate-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-dot pulse"></div>
+          <strong>FlowLock</strong>
+          <span>Product docs</span>
+        </div>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="#problem">Problem</a>
+          <a href="#flow">How It Works</a>
+          <a href="#cli">CLI</a>
+          <a href="#install">Install</a>
+          <a href="#commands">Commands</a>
+          <a href="cli-workflow-demo.html">Workflow Demo</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">From prompt to provable delivery</span>
+            <h1>Clients stop guessing what the agent actually built.</h1>
+            <p>
+              FlowLock sits between generation and delivery. It converts client intent into approved business flows,
+              maps those flows to runtime systems, and prepares an executable audit path that can be run from a CLI.
+            </p>
+            <div class="hero-actions">
+              <a class="cta" href="#flow">See the product flow</a>
+              <a class="ghost" href="#cli">See the CLI model</a>
+              <a class="ghost" href="cli-workflow-demo.html">Open workflow demo</a>
+            </div>
+            <div class="hero-chips">
+              <span class="chip">Business-agnostic</span>
+              <span class="chip">Stack-agnostic</span>
+              <span class="chip">Plugin-ready</span>
+            </div>
+          </div>
+
+          <div class="hero-side float">
+            <article class="panel scorecard">
+              <div class="scorecard-top">
+                <small>What the client buys</small>
+                <span class="status">Phase 1</span>
+              </div>
+              <big>1 approved source of truth</big>
+              <p>
+                Instead of "please test this app somehow", the client gets a locked contract of what must work,
+                what can fail, and what edge behavior must survive.
+              </p>
+            </article>
+
+            <div class="hero-rings">
+              <article class="panel mini-card">
+                <strong>3</strong>
+                <span>core outputs</span>
+              </article>
+              <article class="panel mini-card">
+                <strong>Any</strong>
+                <span>runtime shape</span>
+              </article>
+              <article class="panel mini-card">
+                <strong>CLI</strong>
+                <span>delivery mode</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="metrics">
+          <article class="panel stack-card">
+            <strong>1 contract</strong>
+            <span>shared truth</span>
+            <p>The approved flow contract drives planning, audit, and acceptance.</p>
+          </article>
+          <article class="panel stack-card">
+            <strong>3 outputs</strong>
+            <span>client evidence</span>
+            <p>Coverage report, audit missions, and runbook-ready handoff material.</p>
+          </article>
+          <article class="panel stack-card">
+            <strong>Any stack</strong>
+            <span>generic model</span>
+            <p>UI, API, DB, queue, worker, mobile, desktop, or vendor integrations can fit.</p>
+          </article>
+          <article class="panel stack-card">
+            <strong>Run anywhere</strong>
+            <span>adoption path</span>
+            <p>Local machine, CI pipeline, or inside an agent workflow using the same command surface.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="problem">
+        <div class="section-head">
+          <div>
+            <h2>Why clients need this</h2>
+          </div>
+          <p>
+            AI can build quickly, but clients still cannot reliably answer two questions: "Was everything I asked
+            actually built?" and "Will it hold under real usage, not just a happy-path walkthrough?"
+          </p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="panel problem-card">
+            <div class="icon">01</div>
+            <h3>Scope uncertainty</h3>
+            <p>
+              A long prompt becomes many hidden assumptions. The client cannot prove whether every requested flow,
+              rule, and dependency made it into the delivered product.
+            </p>
+          </article>
+          <article class="panel problem-card">
+            <div class="icon">02</div>
+            <h3>Hidden edge failures</h3>
+            <p>
+              Layouts can break, service logic can drift, retries can fail, and downstream systems can violate
+              business intent without showing up in a short demo.
+            </p>
+          </article>
+          <article class="panel problem-card good">
+            <div class="icon">03</div>
+            <h3>FlowLock answer</h3>
+            <p>
+              Lock the business flows first, then validate the built product against those approved flows through
+              a repeatable CLI and pluggable drivers.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <h2>Who this is for</h2>
+          </div>
+          <p>
+            The same engine serves different client shapes. What changes is the adoption path, not the contract.
+          </p>
+        </div>
+
+        <div class="persona-grid">
+          <article class="panel persona-card">
+            <h3>Agencies and freelancers</h3>
+            <p>Use FlowLock to prove scope coverage before handing off a client project and reduce post-delivery surprises.</p>
+          </article>
+          <article class="panel persona-card">
+            <h3>Product teams</h3>
+            <p>Use the CLI in CI to keep agent-generated work aligned with approved business flows after each change.</p>
+          </article>
+          <article class="panel persona-card">
+            <h3>Founders using agents</h3>
+            <p>Get a repeatable way to check that the app you asked for is the app you actually received.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="flow">
+        <div class="section-head">
+          <div>
+            <h2>How FlowLock works</h2>
+          </div>
+          <p>
+            FlowLock is a contract-and-audit pipeline. The agent cannot claim "done" until the built product maps
+            back to approved flows and expected outcomes.
+          </p>
+        </div>
+
+        <div class="panel flow-stage">
+          <div class="timeline">
+            <article class="stage">
+              <div class="stage-dot">1</div>
+              <h3>Clarify</h3>
+              <p>The agent asks focused questions until business intent becomes explicit.</p>
+            </article>
+            <article class="stage">
+              <div class="stage-dot">2</div>
+              <h3>Lock</h3>
+              <p>Answers become approved flows, negative cases, edge cases, and done criteria.</p>
+            </article>
+            <article class="stage">
+              <div class="stage-dot">3</div>
+              <h3>Map</h3>
+              <p>The product is mapped to named systems such as UI, API, DB, queue, worker, or vendor tools.</p>
+            </article>
+            <article class="stage">
+              <div class="stage-dot">4</div>
+              <h3>Plan</h3>
+              <p>FlowLock generates executable audit missions without requiring the client to touch the product.</p>
+            </article>
+            <article class="stage">
+              <div class="stage-dot">5</div>
+              <h3>Deliver</h3>
+              <p>The client receives reports, artifacts, and a runbook tied to the flows they approved.</p>
+            </article>
+          </div>
+
+          <div class="flow-note">
+            <strong>What makes it different</strong>
+            <p>
+              The approval contract is not a vague document. It is the exact thing the CLI validates, reports on,
+              and later executes through plugins.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <h2>What gets locked</h2>
+          </div>
+          <p>
+            The contract is readable for humans but structured enough for automation and portable across businesses.
+          </p>
+        </div>
+
+        <div class="value-grid">
+          <article class="panel cli-side">
+            <h3>The contract shape</h3>
+            <div class="schema-list">
+              <div class="schema-row">
+                <strong>Product</strong>
+                <p>What is being built, for whom, and why it exists.</p>
+              </div>
+              <div class="schema-row">
+                <strong>Actors</strong>
+                <p>Who interacts with the system: end users, operators, admins, and external systems.</p>
+              </div>
+              <div class="schema-row">
+                <strong>Systems</strong>
+                <p>Named runtime targets such as UI, API, DB, queue, worker, mobile app, or vendor service.</p>
+              </div>
+              <div class="schema-row">
+                <strong>Flows</strong>
+                <p>Explicit business workflows with steps, expected outcomes, negative cases, and edge cases.</p>
+              </div>
+              <div class="schema-row">
+                <strong>Observability</strong>
+                <p>What must be inspected beyond the screen: responses, persisted state, retries, traces, and side effects.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel cli-side">
+            <h3>Generic by design</h3>
+            <p>
+              FlowLock does not assume a single stack or one programming language. It asks one question:
+              what systems are involved, and what business flows must survive across them?
+            </p>
+            <div class="chip-row">
+              <span>Web UI</span>
+              <span>Mobile App</span>
+              <span>REST / GraphQL</span>
+              <span>Postgres / MongoDB</span>
+              <span>Queues</span>
+              <span>Workers</span>
+              <span>Vendor APIs</span>
+              <span>Desktop tools</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="cli">
+        <div class="section-head">
+          <div>
+            <h2>Why the CLI is the right client interface</h2>
+          </div>
+          <p>
+            The CLI is the thinnest and most adoptable integration surface. It works locally, in CI, inside agent
+            tooling, and later behind a dashboard without changing the contract model.
+          </p>
+        </div>
+
+        <div class="cli-grid">
+          <article class="panel cli-side">
+            <h3>Client experience in 3 moves</h3>
+            <div class="cli-steps">
+              <div class="cli-step">
+                <strong>1. Lock the flows</strong>
+                <p>The agent or team generates the contract and gets explicit sign-off on what the product must do.</p>
+              </div>
+              <div class="cli-step">
+                <strong>2. Run the audit</strong>
+                <p>The current release runs smoke-mode verification through plugins attached to the declared systems.</p>
+              </div>
+              <div class="cli-step">
+                <strong>3. Read the evidence</strong>
+                <p>The client receives reports, artifacts, and runbook output tied directly to approved flows.</p>
+              </div>
+            </div>
+
+            <div class="integrate-list">
+              <div class="integrate-row">
+                <strong>Input</strong>
+                <p>Prompt, clarifying answers, runtime map, environment config, and plugin bindings.</p>
+              </div>
+              <div class="integrate-row">
+                <strong>Execution</strong>
+                <p>Validate contract, generate missions, perform smoke checks, probe wiring, and collect artifacts.</p>
+              </div>
+              <div class="integrate-row">
+                <strong>Output</strong>
+                <p>Coverage report, pass/fail summary, artifact bundle, and operator runbook.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="terminal">
+            <div class="terminal-bar">
+              <span class="term-dot red"></span>
+              <span class="term-dot yellow"></span>
+              <span class="term-dot green"></span>
+            </div>
+            <pre>$ flowlock init
+
+$ flowlock contract create \
+  --from-prompt ./client-brief.md \
+  --out ./flowlock/app.flow.yaml
+
+$ flowlock contract approve ./flowlock/app.flow.yaml
+
+$ flowlock plugins bind \
+  --ui web_portal=playwright \
+  --api service_api=http \
+  --state state_store=postgres \
+  --artifact reports=local
+
+$ flowlock audit run ./flowlock/app.flow.yaml \
+  --env qa \
+  --report ./artifacts/latest
+
+Validated contract .............. OK
+Generated audit missions ........ 14
+Executed touchpoints ............ web_portal, service_api, state_store
+Negative coverage ............... PASS
+Edge coverage ................... PASS
+Runbook ......................... READY</pre>
+          </article>
+        </div>
+      </section>
+
+      <section id="commands">
+        <div class="section-head">
+          <div>
+            <h2>Concrete CLI command surface</h2>
+          </div>
+          <p>
+            The CLI should feel like a product, not a bag of scripts. Each command family owns one stage of the flow:
+            definition, mapping, execution, and evidence.
+          </p>
+        </div>
+
+        <div class="panel command-band">
+          <div class="command-grid">
+            <article class="command-card">
+              <code>flowlock contract *</code>
+              <strong>Define and approve scope</strong>
+              <ul>
+                <li><code>create</code> turns prompt material into a draft contract.</li>
+                <li><code>review</code> renders the contract for human approval.</li>
+                <li><code>approve</code> locks the version audits must obey.</li>
+              </ul>
+            </article>
+            <article class="command-card">
+              <code>flowlock systems *</code>
+              <strong>Map runtime targets</strong>
+              <ul>
+                <li><code>add</code> registers UI, API, DB, queue, worker, or custom systems.</li>
+                <li><code>list</code> shows the current runtime map.</li>
+                <li><code>verify</code> checks the declared targets are reachable.</li>
+              </ul>
+            </article>
+            <article class="command-card">
+              <code>flowlock plugins *</code>
+              <strong>Bind drivers and probes</strong>
+              <ul>
+                <li><code>bind</code> connects systems to drivers, probes, and artifact sinks.</li>
+                <li><code>test</code> validates that bindings can actually execute.</li>
+                <li><code>inspect</code> shows active plugin resolution for a run.</li>
+              </ul>
+            </article>
+            <article class="command-card">
+              <code>flowlock audit *</code>
+              <strong>Generate and execute missions</strong>
+              <ul>
+                <li><code>plan</code> converts approved flows into executable missions.</li>
+                <li><code>run</code> executes them against a chosen environment.</li>
+                <li><code>replay</code> reruns a failed mission with the same seed and artifacts.</li>
+              </ul>
+            </article>
+            <article class="command-card">
+              <code>flowlock report *</code>
+              <strong>Deliver evidence</strong>
+              <ul>
+                <li><code>summary</code> generates a business-readable pass/fail report.</li>
+                <li><code>artifacts</code> collects screenshots, logs, traces, and state probes.</li>
+                <li><code>runbook</code> produces the client handoff instructions.</li>
+              </ul>
+            </article>
+            <article class="command-card">
+              <code>flowlock doctor</code>
+              <strong>Reduce setup friction</strong>
+              <ul>
+                <li>Checks environment readiness, plugin dependencies, and missing credentials.</li>
+                <li>Gives the team a short fix list before running audits.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="workflow-link">
+            <div>
+              <strong>Need to show the client what an actual run looks like?</strong>
+              <p>
+                Open the workflow demo page for mocked CLI screens, progress states, artifacts, and final delivery output.
+              </p>
+            </div>
+            <a href="cli-workflow-demo.html">Open CLI workflow demo</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="install">
+        <div class="section-head">
+          <div>
+            <h2>How clients install the FlowLock CLI</h2>
+          </div>
+          <p>
+            Clients need a clear download story. In the current repo state, the CLI is installed from source.
+            After public packaging, the same product can be installed from npm or a release artifact.
+          </p>
+        </div>
+
+        <div class="panel command-band">
+          <div class="command-grid">
+            <article class="command-card">
+              <code>Current repo install</code>
+              <strong>Use this today</strong>
+              <ul>
+                <li>Clone the open-source repository.</li>
+                <li>Install dependencies and build the workspace.</li>
+                <li>Link the CLI from <code>packages/cli</code> so the <code>flowlock</code> command is available.</li>
+                <li>Current execution mode is smoke verification, not deep browser business-logic automation.</li>
+              </ul>
+            </article>
+            <article class="command-card">
+              <code>Future npm install</code>
+              <strong>Best public distribution path</strong>
+              <ul>
+                <li><code>npm install -g flowlock</code> for global CLI usage.</li>
+                <li><code>npx flowlock@latest</code> for no-install execution.</li>
+                <li>Good for open-source adoption and CI environments.</li>
+              </ul>
+            </article>
+            <article class="command-card">
+              <code>GitHub release / tarball</code>
+              <strong>Good for controlled delivery</strong>
+              <ul>
+                <li>Publish a packaged CLI artifact with versioned release notes.</li>
+                <li>Useful for clients who prefer a release download over npm.</li>
+                <li>Can also be mirrored to private registries for enterprise teams.</li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="terminal" style="margin-top: 18px;">
+            <div class="terminal-bar">
+              <span class="term-dot red"></span>
+              <span class="term-dot yellow"></span>
+              <span class="term-dot green"></span>
+            </div>
+            <pre># current source install from this repository
+git clone https://github.com/your-org/flowlock.git
+cd flowlock
+npm install
+npm run build
+cd packages/cli
+npm link
+flowlock --help
+
+# future public install once published
+npm install -g flowlock
+flowlock --help
+
+# no global install
+npx flowlock@latest --help</pre>
+          </article>
+
+          <div class="workflow-link">
+            <div>
+              <strong>Recommended public distribution model</strong>
+              <p>
+                Keep the repository open source, publish the CLI to npm for easy adoption, and optionally ship versioned
+                GitHub releases for clients who want a pinned download path.
+              </p>
+            </div>
+            <a href="index.html">Back to landing page</a>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div>
+            <h2>How clients integrate it</h2>
+          </div>
+          <p>
+            Clients do not need to rewrite their product. They only declare the runtime shape and connect drivers
+            or probes to the systems they already have.
+          </p>
+        </div>
+
+        <div class="deliver-grid">
+          <article class="panel deliver-card">
+            <div class="icon" style="background: rgba(31, 124, 116, 0.12); color: var(--teal)">A</div>
+            <h3>Declare systems</h3>
+            <p>Name the moving parts: web app, mobile app, API, DB, queue, worker, vendor service, or anything custom.</p>
+          </article>
+          <article class="panel deliver-card">
+            <div class="icon" style="background: rgba(225, 170, 70, 0.16); color: #986300">B</div>
+            <h3>Bind plugins</h3>
+            <p>Attach the right driver or probe to each system. The contract stays stable even if implementation changes.</p>
+          </article>
+          <article class="panel deliver-card">
+            <div class="icon" style="background: rgba(24, 53, 76, 0.1); color: var(--navy)">C</div>
+            <h3>Run anywhere</h3>
+            <p>Use the same CLI locally, inside CI, or from an agent workflow. Adoption stays simple and portable.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="banner">
+        <h2>What the client finally receives</h2>
+        <p>
+          Not a vague statement that the app "looks done". They receive a flow-locked contract, a coverage view,
+          an execution report, and a repeatable CLI path that can be run again after every change.
+        </p>
+        <div class="banner-tags">
+          <span>Approved business flows</span>
+          <span>Coverage report</span>
+          <span>Audit missions</span>
+          <span>Artifacts and runbook</span>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
